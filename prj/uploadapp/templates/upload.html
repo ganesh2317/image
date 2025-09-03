@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Image</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #000000, #1a1a1a);
+            color: #f5f5f5;
+            font-family: "Trebuchet MS", sans-serif;
+            text-align: center;
+            padding: 40px;
+            overflow: hidden;
+            height: 100vh;
+        }
+        h2 {
+            color: #ff4444;
+            text-shadow: 2px 2px 5px black;
+            z-index: 2;
+            position: relative;
+        }
+        form {
+            background: rgba(0, 0, 0, 0.7);
+            display: inline-block;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px red;
+            z-index: 2;
+            position: relative;
+        }
+        button {
+            background: #222;
+            color: #fff;
+            border: 2px solid #ff4444;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff4444;
+            color: black;
+        }
+        a {
+            color: #ffcccc;
+            text-decoration: none;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Skeleton floating base */
+        .skeleton {
+            position: absolute;
+            font-size: 70px;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes floatDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(120vh) rotate(-360deg); opacity: 0; }
+        }
+        @keyframes floatLeft {
+            0% { transform: translateX(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateX(-120vw) rotate(360deg); opacity: 0; }
+        }
+        @keyframes floatRight {
+            0% { transform: translateX(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateX(120vw) rotate(-360deg); opacity: 0; }
+        }
+
+        /* Variations (randomize position + delay + duration) */
+        .float-up    { bottom: -100px; animation: floatUp 12s linear infinite; }
+        .float-down  { top: -100px; animation: floatDown 14s linear infinite; }
+        .float-left  { right: -100px; animation: floatLeft 16s linear infinite; }
+        .float-right { left: -100px; animation: floatRight 18s linear infinite; }
+
+        /* Position variations */
+        .pos1 { left: 10%; animation-delay: 0s; }
+        .pos2 { left: 30%; animation-delay: 3s; }
+        .pos3 { left: 50%; animation-delay: 6s; }
+        .pos4 { left: 70%; animation-delay: 1s; }
+        .pos5 { left: 90%; animation-delay: 4s; }
+        .pos6 { right: 20%; animation-delay: 7s; }
+        .pos7 { right: 40%; animation-delay: 2s; }
+        .pos8 { right: 60%; animation-delay: 5s; }
+    </style>
+</head>
+<body>
+    <h2>💀 Upload New Image 💀</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload</button>
+    </form>
+
+    <br><br>
+    <a href="{% url 'gallery' %}">☠ View Gallery ☠</a>
+
+    <!-- 16 Floating Skeletons -->
+    <div class="skeleton float-up pos1">💀</div>
+    <div class="skeleton float-up pos2">💀</div>
+    <div class="skeleton float-up pos3">💀</div>
+    <div class="skeleton float-up pos4">💀</div>
+
+    <div class="skeleton float-down pos5">💀</div>
+    <div class="skeleton float-down pos6">💀</div>
+    <div class="skeleton float-down pos7">💀</div>
+    <div class="skeleton float-down pos8">💀</div>
+
+    <div class="skeleton float-left pos1">💀</div>
+    <div class="skeleton float-left pos2">💀</div>
+    <div class="skeleton float-left pos3">💀</div>
+    <div class="skeleton float-left pos4">💀</div>
+
+    <div class="skeleton float-right pos5">💀</div>
+    <div class="skeleton float-right pos6">💀</div>
+    <div class="skeleton float-right pos7">💀</div>
+    <div class="skeleton float-right pos8">💀</div>
+</body>
+</html>
+
